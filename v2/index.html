@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Task Tracker v2</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<style>body{font-family:sans-serif;max-width:560px;margin:24px auto}input,select,button{padding:6px;margin:2px}#msg.err{color:#b00}#msg.ok{color:#070}</style></head><body>
+<h1>Task Tracker</h1>
+<form id="f"><input id="title" placeholder="Title (3-50 chars)" maxlength="80"><select id="priority"><option>Low</option><option>Medium</option><option>High</option></select>
+<input id="hours" placeholder="Hours (1-40)" inputmode="numeric"><button>Add task</button></form>
+<p id="msg"></p><ul id="list"></ul><p id="total"></p>
+<script src="validation.js"></script><script src="tracker.js"></script><script src="ui.js"></script>
+</body></html>
