@@ -1,0 +1,14 @@
+[
+ {"id":"TC01","type":"Normal","pre":[],"input":{"title":"Write report","priority":"Medium","hours":"5"},"expect":"Added","note":"total 5h"},
+ {"id":"TC02","type":"Boundary (min)","pre":[],"input":{"title":"Fix","priority":"Low","hours":"1"},"expect":"Added","note":"3 chars, 1h"},
+ {"id":"TC03","type":"Boundary (max)","pre":[],"input":{"title":"AAAAAAAAAABBBBBBBBBBCCCCCCCCCCDDDDDDDDDDEEEEEEEEEE","priority":"High","hours":"40"},"expect":"Added","note":"50 chars, 40h"},
+ {"id":"TC04","type":"Boundary (over max)","pre":[],"input":{"title":"AAAAAAAAAABBBBBBBBBBCCCCCCCCCCDDDDDDDDDDEEEEEEEEEEF","priority":"High","hours":"40"},"expect":"Error: title","note":"51 chars"},
+ {"id":"TC05","type":"Invalid input","pre":[],"input":{"title":"   ","priority":"Low","hours":"2"},"expect":"Error: title","note":"whitespace only"},
+ {"id":"TC06","type":"Boundary (hours)","pre":[],"input":{"title":"Study SQL","priority":"Low","hours":"41"},"expect":"Error: hours","note":"41h"},
+ {"id":"TC07","type":"Invalid input","pre":[],"input":{"title":"Study SQL","priority":"Low","hours":"2.5"},"expect":"Error: hours","note":"not a whole number"},
+ {"id":"TC08","type":"Invalid input","pre":[],"input":{"title":"Study SQL","priority":"Low","hours":"abc"},"expect":"Error: hours","note":"text in number field"},
+ {"id":"TC09","type":"Invalid input","pre":[],"input":{"title":"Study SQL","priority":"Urgent","hours":"3"},"expect":"Error: priority","note":"value outside list"},
+ {"id":"TC10","type":"Repeated operation","pre":[{"title":"Write report","priority":"Medium","hours":"5"}],"input":{"title":" write REPORT ","priority":"Low","hours":"2"},"expect":"Error: duplicate","note":"same title, different case/spaces"},
+ {"id":"TC11","type":"Error feedback (multiple)","pre":[],"input":{"title":"","priority":"Urgent","hours":"0"},"expect":"Error: title+priority+hours","note":"all three messages shown"},
+ {"id":"TC12","type":"Invalid input","pre":[],"input":{"title":"Study SQL","priority":"Low","hours":"1e1"},"expect":"Error: hours","note":"scientific notation"}
+]
